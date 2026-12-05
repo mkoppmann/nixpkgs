@@ -405,9 +405,10 @@ in
       ];
     };
 
-    systemd.services.matrix-authentication-service = rec {
-      after = optional cfg.createDatabase "postgresql.service" ++ cfg.serviceDependencies;
-      wants = after;
+    systemd.services.matrix-authentication-service = {
+      after = optional cfg.createDatabase "postgresql.target" ++ cfg.serviceDependencies;
+      requires = optional cfg.createDatabase "postgresql.target";
+      wants = cfg.serviceDependencies;
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
         DynamicUser = true;
