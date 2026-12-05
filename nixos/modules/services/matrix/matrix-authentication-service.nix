@@ -460,6 +460,7 @@ in
         SystemCallErrorNumber = "EPERM";
         SystemCallFilter = [
           "@system-service"
+          "~@privileged"
         ];
         UMask = "0077";
 
